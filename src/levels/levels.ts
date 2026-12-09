@@ -1,7 +1,8 @@
 import { LevelBlueprint } from './types';
 
 /**
- * 8 escalating multi-step logic puzzles on a 90 x 144 portrait simulation grid.
+ * 26 escalating multi-step logic puzzles. Levels 1-8 use the 90 x 144 portrait
+ * simulation grid; later wings use larger grids (114 x 172 up to 120 x 192).
  * Every level requires reasoning about pin order, re-insertable routing, or enemy elimination.
  */
 export const LEVELS: LevelBlueprint[] = [
@@ -11,7 +12,7 @@ export const LEVELS: LevelBlueprint[] = [
     floorLabel: 'Basement B1 • Cellar',
     subtitle: 'Burn the barricade before quenching the lava',
     theme: 'cellar',
-    hint: '1) Pull the middle Lava pin first so it burns the wood wall. 2) Pull the top Water pin to cool the lava into stone. 3) Pull the right Exit Gate!',
+    hint: '1) Pull the middle Lava pin first so it burns the wood wall. 2) Pull the top Water pin to cool the lava into stone. 3) Pull the shield gate to escape!',
     parMoves: 3,
     winGoal: 'reach_exit',
     interiors: [
@@ -31,8 +32,8 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 18, y: 115, w: 19, h: 11, element: 'wall' },
       { x: 53, y: 115, w: 19, h: 11, element: 'wall' },
 
-      // Wood barricade inside hearth pit
-      { x: 41, y: 100, w: 8, h: 26, element: 'wood' },
+      // Wood barricade inside hearth pit (raised so the lava chute stays sealed)
+      { x: 41, y: 91, w: 8, h: 35, element: 'wood' },
 
       // Top Water (pulling this first ruins your lava!)
       { x: 40, y: 36, w: 11, h: 12, element: 'water' },
@@ -42,7 +43,7 @@ export const LEVELS: LevelBlueprint[] = [
     pins: [
       { id: 'p_water', x1: 40, y1: 50, x2: 51, y2: 50, dirX: 1, dirY: 0, pullDist: 22, style: 'brass', hintOrder: 2 },
       { id: 'p_lava', x1: 40, y1: 81, x2: 51, y2: 81, dirX: -1, dirY: 0, pullDist: 22, style: 'steel', hintOrder: 1 },
-      { id: 'p_gate', x1: 56, y1: 80, x2: 56, y2: 114, dirX: 0, dirY: 1, pullDist: 38, style: 'brass', hintOrder: 3 },
+      { id: 'p_gate', x1: 34, y1: 80, x2: 34, y2: 114, dirX: 0, dirY: 1, pullDist: 38, style: 'brass', hintOrder: 3 },
     ],
     hero: { x: 26, y: 115 },
     exit: { x: 64, y: 115 },
@@ -241,7 +242,7 @@ export const LEVELS: LevelBlueprint[] = [
     floorLabel: 'Floor 5 • Boiler Room',
     subtitle: 'Burn wood and pulse both pressurized valves without flooding',
     theme: 'boiler',
-    hint: '1) Pull Lava to burn the wood wall. 2) Briefly open & RE-INSERT the left water valve. 3) Briefly open & RE-INSERT the right water valve. 4) Pull the exit gate!',
+    hint: '1) Pull Lava to burn the wood wall. 2) Briefly open & RE-INSERT the left water valve. 3) Briefly open & RE-INSERT the right water valve. 4) Pull the shield gate to escape!',
     parMoves: 6,
     winGoal: 'reach_exit',
     canDrown: true,
@@ -269,14 +270,14 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 15, y: 116, w: 14, h: 10, element: 'wall' },
       { x: 41, y: 116, w: 5, h: 10, element: 'wall' },
       { x: 58, y: 116, w: 17, h: 10, element: 'wall' },
-      { x: 33, y: 103, w: 6, h: 23, element: 'wood' },
+      { x: 33, y: 99, w: 6, h: 27, element: 'wood' },
       { x: 46, y: 117, w: 12, h: 9, element: 'lava' },
     ],
     pins: [
       { id: 'p_w1', x1: 31, y1: 55, x2: 37, y2: 55, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 2 },
       { id: 'p_w2', x1: 49, y1: 55, x2: 55, y2: 55, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 3 },
       { id: 'p_burn', x1: 31, y1: 83, x2: 40, y2: 83, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 1 },
-      { id: 'p_gate', x1: 60, y1: 78, x2: 60, y2: 115, dirX: 0, dirY: 1, pullDist: 40, style: 'steel', hintOrder: 4 },
+      { id: 'p_gate', x1: 27, y1: 78, x2: 27, y2: 115, dirX: 0, dirY: 1, pullDist: 40, style: 'steel', hintOrder: 4 },
     ],
     hero: { x: 21, y: 116 },
     exit: { x: 68, y: 116 },
@@ -337,7 +338,7 @@ export const LEVELS: LevelBlueprint[] = [
     floorLabel: 'Floor 7 • Sunset Rooftop',
     subtitle: 'Burn, trap-drop, pulse both flood valves, and escape!',
     theme: 'rooftop',
-    hint: '1) Pull left Lava to burn the wood wall. 2) Pull the right pin to drop the Boss into hot lava. 3) Briefly pulse & RE-INSERT both top water valves! 4) Pull the vertical Exit Gate!',
+    hint: '1) Pull left Lava to burn the wood wall. 2) Pull the right pin to drop the Boss into hot lava. 3) Briefly pulse & RE-INSERT both top water valves! 4) Pull the shield gate to escape!',
     parMoves: 7,
     winGoal: 'reach_exit',
     canDrown: true,
@@ -369,7 +370,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 14, y: 116, w: 15, h: 10, element: 'wall' },
       { x: 41, y: 116, w: 4, h: 10, element: 'wall' },
       { x: 59, y: 116, w: 17, h: 10, element: 'wall' },
-      { x: 33, y: 104, w: 6, h: 22, element: 'wood' },
+      { x: 33, y: 99, w: 6, h: 27, element: 'wood' },
       { x: 45, y: 117, w: 14, h: 9, element: 'lava' },
     ],
     pins: [
@@ -377,7 +378,7 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_w2', x1: 49, y1: 53, x2: 55, y2: 53, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 4 },
       { id: 'p_burn', x1: 31, y1: 83, x2: 40, y2: 83, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 1 },
       { id: 'p_drop', x1: 47, y1: 83, x2: 59, y2: 83, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 2 },
-      { id: 'p_gate', x1: 61, y1: 86, x2: 61, y2: 115, dirX: 0, dirY: 1, pullDist: 34, style: 'brass', hintOrder: 5 },
+      { id: 'p_gate', x1: 27, y1: 86, x2: 27, y2: 115, dirX: 0, dirY: 1, pullDist: 34, style: 'brass', hintOrder: 5 },
     ],
     hero: { x: 20, y: 116 },
     exit: { x: 69, y: 116 },
@@ -439,7 +440,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 88, y: 144, w: 12, h: 10, element: 'wall' },
 
       // Stone Boulder Wall inside recessed pit (requires Acid!)
-      { x: 37, y: 138, w: 6, h: 13, element: 'stone' },
+      { x: 37, y: 138, w: 6, h: 13, element: 'boulder' },
       // Right Spike Pit
       { x: 74, y: 149, w: 14, h: 5, element: 'spikes' },
     ],
@@ -623,7 +624,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 55, y: 84, w: 27, h: 6, element: 'wall' },
       { x: 94, y: 84, w: 6, h: 6, element: 'wall' },
       // Stone boulder wall blocking Floor 2
-      { x: 45, y: 77, w: 6, h: 13, element: 'stone' },
+      { x: 45, y: 77, w: 6, h: 13, element: 'boulder' },
 
       // ---- FLOOR 1 (Lower Story at y=144): Boss Hot-Drop + Flood Valve + Spikes ----
       // Left Sand chute over spikes
@@ -704,7 +705,7 @@ export const LEVELS: LevelBlueprint[] = [
       // Lower Left Acid chamber (below Left Hatch, directly above Stone Boulder)
       { x: 31, y: 69, w: 3, h: 61, element: 'wall' },
       { x: 46, y: 69, w: 3, h: 61, element: 'wall' },
-      { x: 37, y: 85, w: 6, h: 5, element: 'acid' },
+      { x: 37, y: 83, w: 6, h: 7, element: 'acid' },
 
       // Lower Right Lava chamber (below Right Hatch, directly above Burglar Pit)
       { x: 65, y: 69, w: 3, h: 36, element: 'wall' },
@@ -716,7 +717,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 34, y: 151, w: 12, h: 3, element: 'wall' },
       { x: 46, y: 144, w: 22, h: 10, element: 'wall' },
       { x: 82, y: 144, w: 18, h: 10, element: 'wall' },
-      { x: 37, y: 140, w: 6, h: 11, element: 'stone' },
+      { x: 37, y: 138, w: 6, h: 13, element: 'boulder' },
     ],
     pins: [
       { id: 'p_tank', x1: 32, y1: 45, x2: 46, y2: 45, dirX: -1, dirY: 0, pullDist: 20, style: 'steel', hintOrder: 4 },
@@ -758,7 +759,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 27, y: 19, w: 3, h: 112, element: 'wall' },
       { x: 43, y: 19, w: 3, h: 112, element: 'wall' },
       { x: 30, y: 34, w: 13, h: 10, element: 'water' },
-      { x: 34, y: 75, w: 6, h: 5, element: 'acid' },
+      { x: 34, y: 73, w: 6, h: 7, element: 'acid' },
 
       // Center chute: Sand over Spikes (staggered pin at y=58)
       { x: 48, y: 24, w: 3, h: 36, element: 'wall' },
@@ -777,7 +778,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 64, y: 144, w: 6, h: 10, element: 'wall' },
       { x: 85, y: 144, w: 15, h: 10, element: 'wall' },
 
-      { x: 34, y: 140, w: 6, h: 11, element: 'stone' },
+      { x: 34, y: 138, w: 6, h: 13, element: 'boulder' },
       { x: 49, y: 149, w: 15, h: 5, element: 'spikes' },
       { x: 70, y: 145, w: 15, h: 9, element: 'lava' },
     ],
@@ -838,7 +839,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 32, y: 91, w: 3, h: 40, element: 'wall' },
       { x: 47, y: 91, w: 3, h: 40, element: 'wall' },
       { x: 35, y: 93, w: 12, h: 10, element: 'water' },
-      { x: 38, y: 113, w: 6, h: 5, element: 'acid' },
+      { x: 38, y: 107, w: 6, h: 11, element: 'acid' },
 
       // Right Water + Burglar Hot-Drop chute
       { x: 58, y: 91, w: 3, h: 32, element: 'wall' },
@@ -850,7 +851,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 34, y: 151, w: 13, h: 3, element: 'wall' },
       { x: 47, y: 144, w: 12, h: 10, element: 'wall' },
       { x: 74, y: 144, w: 26, h: 10, element: 'wall' },
-      { x: 38, y: 140, w: 6, h: 11, element: 'stone' },
+      { x: 38, y: 138, w: 6, h: 13, element: 'boulder' },
       { x: 59, y: 145, w: 15, h: 9, element: 'lava' },
     ],
     pins: [
@@ -906,19 +907,19 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 48, y: 68, w: 14, h: 3, element: 'wall' },
       { x: 62, y: 64, w: 26, h: 5, element: 'wall' },
       { x: 100, y: 64, w: 4, h: 5, element: 'wall' },
-      { x: 53, y: 56, w: 5, h: 12, element: 'wood' },
+      { x: 53, y: 52, w: 5, h: 16, element: 'wood' },
 
       // ========= FLOOR 2 (PARLOR, y=116): Land right (x=94) -> Trapdoor 2 left (x=24) =========
       { x: 46, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 62, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 49, y: 73, w: 13, h: 10, element: 'water' },
-      { x: 53, y: 92, w: 6, h: 5, element: 'acid' },
+      { x: 53, y: 90, w: 6, h: 7, element: 'acid' },
 
       { x: 14, y: 116, w: 4, h: 5, element: 'wall' },
       { x: 30, y: 116, w: 18, h: 5, element: 'wall' },
       { x: 48, y: 121, w: 14, h: 3, element: 'wall' },
       { x: 62, y: 116, w: 42, h: 5, element: 'wall' },
-      { x: 53, y: 112, w: 6, h: 9, element: 'stone' },
+      { x: 53, y: 110, w: 6, h: 11, element: 'boulder' },
 
       // ========= FLOOR 1 (GROUND, y=164): Land left (x=24) -> Grand Exit right (x=96) =========
       // Left-mid Sand chute over Spikes
@@ -1014,7 +1015,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 65, y: 144, w: 9, h: 10, element: 'wall' },
       { x: 86, y: 144, w: 14, h: 10, element: 'wall' },
 
-      { x: 35, y: 141, w: 5, h: 10, element: 'stone' },
+      { x: 35, y: 141, w: 5, h: 10, element: 'boulder' },
       { x: 50, y: 145, w: 15, h: 9, element: 'lava' },
       { x: 74, y: 149, w: 12, h: 5, element: 'spikes' },
     ],
@@ -1045,8 +1046,8 @@ export const LEVELS: LevelBlueprint[] = [
     isGrandManor: true,
     gridW: 114,
     gridH: 172,
-    hint: '1) Pull Acid (left) to dissolve the stone cap. 2) Pull left Water to neutralize Acid. 3) Pull Lava to burn the wood floor onto the catch pin. 4) Pull center catch-cap pin, then right Water to cool Lava. 5) Release the bottom catch pin and drop the Gold!',
-    parMoves: 7,
+    hint: 'Ignore the far-right Lava trap! 1) Pull Lava first to burn the wood onto the catch pin. 2) Pull Acid to dissolve the stone cap. 3) Pull left Water to neutralize the Acid and cool the Lava. 4) Release the catch pin, then drop the Gold!',
+    parMoves: 5,
     winGoal: 'collect_gold',
     interiors: [
       { x: 14, y: 18, w: 86, h: 136 },
@@ -1058,24 +1059,26 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 11, y: 16, w: 92, h: 3, element: 'wall' },
 
       // Center Vault Shaft (45..69)
-      { x: 42, y: 19, w: 3, h: 52, element: 'wall' },
+      { x: 42, y: 19, w: 3, h: 48, element: 'wall' },
       { x: 69, y: 19, w: 3, h: 52, element: 'wall' },
       { x: 47, y: 21, w: 20, h: 16, element: 'gold', density: 0.92 },
 
       // Upper-left Acid + Water 1 chute spilling onto Stone Cap at y=72
-      { x: 14, y: 69, w: 31, h: 3, element: 'wall' },
+      { x: 14, y: 69, w: 28, h: 3, element: 'wall' },
       { x: 18, y: 29, w: 22, h: 10, element: 'water' },
       { x: 20, y: 50, w: 18, h: 6, element: 'acid' },
 
-      // Stone Vault Cap inside center shaft above p_mid
-      { x: 47, y: 71, w: 20, h: 6, element: 'stone' },
-      // Lava inside center shaft above Wood Cap
-      { x: 49, y: 90, w: 16, h: 5, element: 'lava' },
+      // Lower vault side walls, leaving a 2-cell acid spill gap above the cap
+      { x: 42, y: 69, w: 3, h: 42, element: 'wall' },
+      { x: 69, y: 71, w: 3, h: 40, element: 'wall' },
 
-      // Upper-right Water 2 (positioned right above shelf y=98 for fast cooling) + isolated Decoy Lava
+      // Stone Vault Cap inside center shaft
+      { x: 45, y: 71, w: 24, h: 4, element: 'boulder' },
+      // Lava inside center shaft above Wood Cap (starts under the acid/water chute)
+      { x: 46, y: 90, w: 19, h: 5, element: 'lava' },
+
+      // Isolated Decoy Lava (protected by its own chute)
       { x: 83, y: 19, w: 3, h: 79, element: 'wall' },
-      { x: 69, y: 98, w: 17, h: 3, element: 'wall' },
-      { x: 72, y: 74, w: 11, h: 12, element: 'water' },
       { x: 87, y: 55, w: 11, h: 10, element: 'lava' },
 
       // Lower Wood Seal flanked by walls
@@ -1088,14 +1091,12 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 69, y: 122, w: 31, h: 3, element: 'wall' },
     ],
     pins: [
-      { id: 'p_gold', x1: 45, y1: 39, x2: 69, y2: 39, dirX: -1, dirY: 0, pullDist: 26, style: 'brass', hintOrder: 7 },
-      { id: 'p_w1', x1: 14, y1: 41, x2: 42, y2: 41, dirX: -1, dirY: 0, pullDist: 22, style: 'brass', hintOrder: 2 },
-      { id: 'p_acid', x1: 14, y1: 58, x2: 42, y2: 58, dirX: -1, dirY: 0, pullDist: 22, style: 'steel', hintOrder: 1 },
-      { id: 'p_mid', x1: 45, y1: 79, x2: 69, y2: 79, dirX: 1, dirY: 0, pullDist: 26, style: 'steel', hintOrder: 4 },
-      { id: 'p_lava', x1: 45, y1: 97, x2: 69, y2: 97, dirX: -1, dirY: 0, pullDist: 26, style: 'steel', hintOrder: 3 },
-      { id: 'p_w2', x1: 72, y1: 88, x2: 83, y2: 88, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 5 },
+      { id: 'p_gold', x1: 45, y1: 39, x2: 69, y2: 39, dirX: -1, dirY: 0, pullDist: 26, style: 'brass', hintOrder: 5 },
+      { id: 'p_w1', x1: 14, y1: 41, x2: 42, y2: 41, dirX: -1, dirY: 0, pullDist: 22, style: 'brass', hintOrder: 3 },
+      { id: 'p_acid', x1: 14, y1: 58, x2: 42, y2: 58, dirX: -1, dirY: 0, pullDist: 22, style: 'steel', hintOrder: 2 },
+      { id: 'p_lava', x1: 45, y1: 97, x2: 69, y2: 97, dirX: -1, dirY: 0, pullDist: 26, style: 'steel', hintOrder: 1 },
       { id: 'p_trap', x1: 86, y1: 68, x2: 100, y2: 68, dirX: 1, dirY: 0, pullDist: 18, style: 'steel' },
-      { id: 'p_catch', x1: 45, y1: 123, x2: 69, y2: 123, dirX: 1, dirY: 0, pullDist: 26, style: 'brass', hintOrder: 6 },
+      { id: 'p_catch', x1: 45, y1: 123, x2: 69, y2: 123, dirX: 1, dirY: 0, pullDist: 26, style: 'brass', hintOrder: 4 },
     ],
     hero: { x: 57, y: 154 },
     exit: { x: 57, y: 154 },
@@ -1111,8 +1112,8 @@ export const LEVELS: LevelBlueprint[] = [
     gridW: 114,
     gridH: 172,
     canDrown: true,
-    hint: '1) Drop Acid (left), Lava (mid), and Burglar (right) into their pits. 2) Open Hatch 1 & Top Water briefly to neutralize Acid. 3) RE-INSERT Hatch 1 & open Hatch 2 to cool mid Lava. 4) RE-INSERT Hatch 2 & open Hatch 3 to cool right Lava, then RE-INSERT Top Water so you do not flood!',
-    parMoves: 10,
+    hint: '1) Drop Acid (left), Lava (mid), and Burglar (right) into their pits. 2) Open Hatch 1, pulse Top Water, RE-INSERT Top Water, then close Hatch 1. 3) Do the same for Hatch 2 and Hatch 3 — keep Top Water re-inserted between pulses so you do not flood!',
+    parMoves: 14,
     winGoal: 'reach_exit',
     interiors: [
       { x: 14, y: 18, w: 86, h: 136 },
@@ -1156,7 +1157,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 60, y: 144, w: 14, h: 10, element: 'wall' },
       { x: 86, y: 144, w: 14, h: 10, element: 'wall' },
 
-      { x: 30, y: 138, w: 4, h: 13, element: 'stone' },
+      { x: 30, y: 138, w: 4, h: 13, element: 'boulder' },
       { x: 52, y: 132, w: 6, h: 22, element: 'wood' },
       { x: 74, y: 145, w: 12, h: 9, element: 'lava' },
     ],
@@ -1245,7 +1246,7 @@ export const LEVELS: LevelBlueprint[] = [
       // Floor 2
       { id: 'p_spark1', x1: 35, y1: 33, x2: 45, y2: 33, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 2 },
       { id: 'p_oil1', x1: 35, y1: 55, x2: 45, y2: 55, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 1 },
-      { id: 'p_td', x1: 84, y1: 82, x2: 96, y2: 82, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 9 },
+      { id: 'p_td', x1: 84, y1: 82, x2: 96, y2: 82, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 3 },
       // Floor 1
       { id: 'p_sand', x1: 24, y1: 122, x2: 36, y2: 122, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 8 },
       { id: 'p_w1', x1: 43, y1: 106, x2: 54, y2: 106, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 7 },
@@ -1273,8 +1274,8 @@ export const LEVELS: LevelBlueprint[] = [
     gridW: 116,
     gridH: 176,
     canDrown: true,
-    hint: 'Floor 2: Burn Wood with Lava -> pulse & RE-INSERT the Floor 2 flood valve -> dissolve Stone with Acid -> neutralize with right Water. Floor 1: Drop Acid on Guard 1, neutralize with Water, drop Guard 2 into Lava, pulse & RE-INSERT Floor 1 flood valve, drop Sand on spikes, then open Trapdoor!',
-    parMoves: 12,
+    hint: 'Floor 2: Burn Wood with Lava -> pulse & RE-INSERT the Floor 2 flood valve -> dissolve Stone with Acid -> neutralize with right Water, then pull the shield gate. Floor 1: Drop Acid on Guard 1, neutralize with Water, drop Guard 2 into Lava, pulse & RE-INSERT Floor 1 flood valve, drop Sand on spikes, then open Trapdoor!',
+    parMoves: 13,
     winGoal: 'reach_exit',
     interiors: [
       { x: 14, y: 18, w: 88, h: 140 },
@@ -1298,7 +1299,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 51, y: 19, w: 3, h: 49, element: 'wall' },
       { x: 68, y: 19, w: 3, h: 49, element: 'wall' },
       { x: 54, y: 27, w: 14, h: 10, element: 'water' },
-      { x: 56, y: 50, w: 10, h: 5, element: 'acid' },
+      { x: 56, y: 48, w: 10, h: 7, element: 'acid' },
 
       // Floor 2 deck (y=80) with Wood pit (31..43), Acid Stone pit (54..68), Trapdoor (84..96)
       { x: 14, y: 80, w: 17, h: 10, element: 'wall' },
@@ -1307,8 +1308,8 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 54, y: 87, w: 14, h: 3, element: 'wall' },
       { x: 68, y: 80, w: 16, h: 10, element: 'wall' },
       { x: 96, y: 80, w: 6, h: 10, element: 'wall' },
-      { x: 35, y: 74, w: 5, h: 13, element: 'wood' },
-      { x: 58, y: 75, w: 5, h: 12, element: 'stone' },
+      { x: 35, y: 68, w: 5, h: 19, element: 'wood' },
+      { x: 58, y: 74, w: 5, h: 13, element: 'boulder' },
 
       // ---- FLOOR 1 (y=148): Spikes + Acid/Guard 1 + Pressurized Valve/Guard 2 ----
       { x: 25, y: 92, w: 3, h: 32, element: 'wall' },
@@ -1343,13 +1344,14 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_burn', x1: 31, y1: 58, x2: 43, y2: 58, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 1 },
       { id: 'p_w2', x1: 54, y1: 39, x2: 68, y2: 39, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 4 },
       { id: 'p_acid2', x1: 54, y1: 58, x2: 68, y2: 58, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 3 },
+      { id: 'p_shield', x1: 28, y1: 68, x2: 28, y2: 79, dirX: 0, dirY: 1, pullDist: 12, style: 'steel', hintOrder: 5 },
       { id: 'p_td', x1: 84, y1: 82, x2: 96, y2: 82, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 11 },
       // Floor 1
       { id: 'p_sand', x1: 28, y1: 122, x2: 38, y2: 122, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 10 },
-      { id: 'p_w1', x1: 46, y1: 105, x2: 57, y2: 105, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 6 },
-      { id: 'p_acid1', x1: 46, y1: 120, x2: 57, y2: 120, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 5 },
-      { id: 'p_v1', x1: 68, y1: 107, x2: 75, y2: 107, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 8 },
-      { id: 'p_drop', x1: 63, y1: 121, x2: 80, y2: 121, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 7 },
+      { id: 'p_w1', x1: 46, y1: 105, x2: 57, y2: 105, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 7 },
+      { id: 'p_acid1', x1: 46, y1: 120, x2: 57, y2: 120, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 6 },
+      { id: 'p_v1', x1: 68, y1: 107, x2: 75, y2: 107, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 9 },
+      { id: 'p_drop', x1: 63, y1: 121, x2: 80, y2: 121, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 8 },
     ],
     hero: { x: 20, y: 80 },
     waypoints: [
@@ -1397,7 +1399,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 48, y: 68, w: 14, h: 3, element: 'wall' },
       { x: 62, y: 64, w: 26, h: 5, element: 'wall' },
       { x: 100, y: 64, w: 4, h: 5, element: 'wall' },
-      { x: 52, y: 58, w: 5, h: 10, element: 'stone' },
+      { x: 52, y: 58, w: 5, h: 10, element: 'boulder' },
 
       // ========= FLOOR 2 (y=116): Oil Canal (right->left) + Guard 1 Hot-Drop (left-mid) =========
       // Guard 1 + Water chute (32..46)
@@ -1420,6 +1422,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 53, y: 120, w: 23, h: 3, element: 'wall' },
       { x: 55, y: 117, w: 21, h: 3, element: 'water' },
       { x: 53, y: 114, w: 2, h: 6, element: 'wood' },
+      { x: 55, y: 109, w: 13, h: 8, element: 'oil' },
       { x: 76, y: 116, w: 28, h: 6, element: 'wall' },
 
       // ========= FLOOR 1 (y=164): Spikes + Guard 2 Hot-Drop + Exit Gate =========
@@ -1441,18 +1444,18 @@ export const LEVELS: LevelBlueprint[] = [
       // Floor 3
       { id: 'p_w3', x1: 49, y1: 32, x2: 62, y2: 32, dirX: 1, dirY: 0, pullDist: 20, style: 'brass', hintOrder: 2 },
       { id: 'p_acid', x1: 49, y1: 46, x2: 62, y2: 46, dirX: -1, dirY: 0, pullDist: 20, style: 'steel', hintOrder: 1 },
-      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 9 },
+      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 10 },
       // Floor 2
       { id: 'p_w2', x1: 35, y1: 84, x2: 46, y2: 84, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 6 },
       { id: 'p_drop1', x1: 35, y1: 97, x2: 46, y2: 97, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 5 },
       { id: 'p_spark', x1: 68, y1: 79, x2: 76, y2: 79, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 4 },
       { id: 'p_oil', x1: 68, y1: 94, x2: 76, y2: 94, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 3 },
-      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 10 },
+      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
       // Floor 1
       { id: 'p_sand', x1: 39, y1: 147, x2: 51, y2: 147, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 9 },
       { id: 'p_w1', x1: 64, y1: 136, x2: 78, y2: 136, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 8 },
       { id: 'p_drop2', x1: 64, y1: 149, x2: 78, y2: 149, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 7 },
-      { id: 'p_gate', x1: 85, y1: 130, x2: 85, y2: 163, dirX: 0, dirY: 1, pullDist: 36, style: 'steel', hintOrder: 10 },
+      { id: 'p_gate', x1: 85, y1: 130, x2: 85, y2: 163, dirX: 0, dirY: 1, pullDist: 36, style: 'steel', hintOrder: 12 },
     ],
     hero: { x: 22, y: 64 },
     waypoints: [
@@ -1501,7 +1504,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 48, y: 68, w: 14, h: 3, element: 'wall' },
       { x: 62, y: 64, w: 26, h: 5, element: 'wall' },
       { x: 100, y: 64, w: 4, h: 5, element: 'wall' },
-      { x: 52, y: 58, w: 5, h: 10, element: 'stone' },
+      { x: 52, y: 58, w: 5, h: 10, element: 'boulder' },
 
       // ========= FLOOR 2 (y=116): Pressurized Flood Valve over Wood+Lava & Guard 1 =========
       // Wood chute (34..46) + Guard 1 Hot-Drop (52..66) under shared pressurized Water tank
@@ -1521,7 +1524,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 52, y: 120, w: 14, h: 3, element: 'wall' },
       { x: 52, y: 117, w: 14, h: 3, element: 'lava' },
       { x: 66, y: 116, w: 38, h: 5, element: 'wall' },
-      { x: 38, y: 111, w: 5, h: 9, element: 'wood' },
+      { x: 38, y: 104, w: 5, h: 16, element: 'wood' },
 
       // Water above Floor 2 Wood chute (compact so it stays inside Wood pit)
       { x: 37, y: 74, w: 9, h: 5, element: 'water' },
@@ -1530,7 +1533,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 32, y: 123, w: 3, h: 28, element: 'wall' },
       { x: 46, y: 123, w: 3, h: 28, element: 'wall' },
       { x: 35, y: 125, w: 10, h: 5, element: 'water' },
-      { x: 37, y: 138, w: 6, h: 5, element: 'acid' },
+      { x: 37, y: 136, w: 6, h: 7, element: 'acid' },
 
       { x: 51, y: 123, w: 3, h: 25, element: 'wall' },
       { x: 65, y: 123, w: 3, h: 25, element: 'wall' },
@@ -1546,7 +1549,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 65, y: 164, w: 6, h: 8, element: 'wall' },
       { x: 86, y: 164, w: 18, h: 8, element: 'wall' },
 
-      { x: 37, y: 160, w: 5, h: 9, element: 'stone' },
+      { x: 37, y: 158, w: 5, h: 11, element: 'boulder' },
       { x: 51, y: 168, w: 14, h: 4, element: 'spikes' },
       { x: 71, y: 165, w: 15, h: 7, element: 'lava' },
     ],
@@ -1555,19 +1558,19 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_trap', x1: 14, y1: 31, x2: 29, y2: 31, dirX: -1, dirY: 0, pullDist: 16, style: 'steel' },
       { id: 'p_w3', x1: 49, y1: 32, x2: 62, y2: 32, dirX: 1, dirY: 0, pullDist: 20, style: 'brass', hintOrder: 2 },
       { id: 'p_acid3', x1: 49, y1: 46, x2: 62, y2: 46, dirX: -1, dirY: 0, pullDist: 20, style: 'steel', hintOrder: 1 },
-      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 10 },
+      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 12 },
       // Floor 2
       { id: 'p_w2a', x1: 37, y1: 82, x2: 46, y2: 82, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 4 },
       { id: 'p_burn2', x1: 37, y1: 95, x2: 46, y2: 95, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 3 },
       { id: 'p_w2b', x1: 55, y1: 84, x2: 66, y2: 84, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 6 },
       { id: 'p_drop1', x1: 55, y1: 97, x2: 66, y2: 97, dirX: 1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 5 },
-      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
+      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 13 },
       // Floor 1
       { id: 'p_w1a', x1: 35, y1: 133, x2: 46, y2: 133, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 8 },
       { id: 'p_acid1', x1: 35, y1: 145, x2: 46, y2: 145, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 7 },
-      { id: 'p_sand', x1: 54, y1: 147, x2: 65, y2: 147, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 9 },
-      { id: 'p_w1b', x1: 74, y1: 136, x2: 87, y2: 136, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 11 },
-      { id: 'p_drop2', x1: 74, y1: 149, x2: 87, y2: 149, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 10 },
+      { id: 'p_sand', x1: 54, y1: 147, x2: 65, y2: 147, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
+      { id: 'p_w1b', x1: 74, y1: 136, x2: 87, y2: 136, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 10 },
+      { id: 'p_drop2', x1: 74, y1: 149, x2: 87, y2: 149, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 9 },
     ],
     hero: { x: 20, y: 64 },
     waypoints: [
@@ -1590,7 +1593,7 @@ export const LEVELS: LevelBlueprint[] = [
     isGrandManor: true,
     gridW: 118,
     gridH: 188,
-    hint: 'Floor 3: Burn Wood with Lava & dissolve Stone with Acid, then route top Water through Left Hatch -> RE-INSERT Left Hatch -> open Right Hatch! Floor 2: Pull Oil FIRST, then Spark it -> drop Guard 1 into Lava -> cool with Water. Floor 1: Sand on spikes -> Guard 2 hot-drop -> Water -> open Trapdoors & Gate!',
+    hint: 'Floor 3: Burn Wood with Lava & dissolve Stone with Acid, then open the Tank Valve and route top Water through Left Hatch -> RE-INSERT Left Hatch -> open Right Hatch! Floor 2: Pull Oil FIRST, then Spark it -> drop Guard 1 into Lava -> cool with Water. Floor 1: Sand on spikes -> Guard 2 hot-drop -> Water -> open the Trapdoors and the shield gate last!',
     parMoves: 16,
     winGoal: 'reach_exit',
     interiors: [
@@ -1615,8 +1618,8 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 72, y: 41, w: 8, h: 3, element: 'wall' },
 
       // Left pit Lava -> Wood; Right pit Acid -> Stone (ends at y=51 so Hero corridor 52..62 is clear!)
-      { x: 33, y: 44, w: 3, h: 7, element: 'wall' },
-      { x: 46, y: 44, w: 3, h: 7, element: 'wall' },
+      { x: 33, y: 44, w: 3, h: 8, element: 'wall' },
+      { x: 46, y: 44, w: 3, h: 8, element: 'wall' },
       { x: 38, y: 46, w: 6, h: 3, element: 'lava' },
 
       { x: 59, y: 44, w: 3, h: 7, element: 'wall' },
@@ -1630,8 +1633,8 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 62, y: 67, w: 10, h: 3, element: 'wall' },
       { x: 72, y: 64, w: 16, h: 5, element: 'wall' },
       { x: 100, y: 64, w: 4, h: 5, element: 'wall' },
-      { x: 39, y: 58, w: 4, h: 9, element: 'wood' },
-      { x: 64, y: 58, w: 5, h: 9, element: 'stone' },
+      { x: 39, y: 54, w: 4, h: 13, element: 'wood' },
+      { x: 64, y: 58, w: 5, h: 9, element: 'boulder' },
 
       // ========= FLOOR 2 (y=116): Oil Canal + Guard 1 Hot-Drop =========
       { x: 32, y: 71, w: 3, h: 28, element: 'wall' },
@@ -1652,6 +1655,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 53, y: 120, w: 23, h: 3, element: 'wall' },
       { x: 55, y: 117, w: 21, h: 3, element: 'water' },
       { x: 53, y: 114, w: 2, h: 6, element: 'wood' },
+      { x: 55, y: 109, w: 13, h: 8, element: 'oil' },
       { x: 76, y: 116, w: 28, h: 6, element: 'wall' },
 
       // ========= FLOOR 1 (y=164): Sand Spikes + Guard 2 Hot-Drop + Exit Gate =========
@@ -1676,18 +1680,18 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_right', x1: 62, y1: 42, x2: 72, y2: 42, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 5 },
       { id: 'p_burn3', x1: 36, y1: 52, x2: 46, y2: 52, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 1 },
       { id: 'p_acid3', x1: 62, y1: 52, x2: 72, y2: 52, dirX: 1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 2 },
-      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
+      { id: 'p_td1', x1: 88, y1: 65, x2: 100, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 13 },
       // Floor 2
       { id: 'p_w2', x1: 35, y1: 84, x2: 46, y2: 84, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 9 },
       { id: 'p_drop1', x1: 35, y1: 97, x2: 46, y2: 97, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 8 },
       { id: 'p_spark', x1: 68, y1: 79, x2: 76, y2: 79, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 7 },
       { id: 'p_oil', x1: 68, y1: 94, x2: 76, y2: 94, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 6 },
-      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 12 },
+      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 14 },
       // Floor 1
-      { id: 'p_sand', x1: 39, y1: 147, x2: 51, y2: 147, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 11 },
-      { id: 'p_w1', x1: 64, y1: 136, x2: 78, y2: 136, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 10 },
-      { id: 'p_drop2', x1: 64, y1: 149, x2: 78, y2: 149, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 9 },
-      { id: 'p_gate', x1: 85, y1: 130, x2: 85, y2: 163, dirX: 0, dirY: 1, pullDist: 36, style: 'steel', hintOrder: 12 },
+      { id: 'p_sand', x1: 39, y1: 147, x2: 51, y2: 147, dirX: -1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 10 },
+      { id: 'p_w1', x1: 64, y1: 136, x2: 78, y2: 136, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 12 },
+      { id: 'p_drop2', x1: 64, y1: 149, x2: 78, y2: 149, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 11 },
+      { id: 'p_gate', x1: 33, y1: 52, x2: 33, y2: 63, dirX: 0, dirY: 1, pullDist: 12, style: 'steel', hintOrder: 15 },
     ],
     hero: { x: 20, y: 64 },
     waypoints: [
@@ -1711,7 +1715,7 @@ export const LEVELS: LevelBlueprint[] = [
     gridW: 120,
     gridH: 190,
     canDrown: true,
-    hint: 'Floor 3: Burn Wood with Lava, drop Guard 1 into Lava, cool with Water. Floor 2: Dissolve Stone + Guard 2 with Acid, neutralize with Water. Floor 1: Pull Oil FIRST then Spark it, drop Sand on spikes, drop Boss Guard 3 into Lava, pulse & RE-INSERT the Flood Valve, then open Trapdoors & Gate!',
+    hint: 'Floor 3: Burn Wood with Lava, drop Guard 1 into Lava, cool with Water, then pull the shield gate. Floor 2: Dissolve Stone + Guard 2 with Acid, neutralize with Water. Floor 1: Pull Oil FIRST then Spark it, drop Sand on spikes, drop Boss Guard 3 into Lava, pulse & RE-INSERT the Flood Valve, then open the Trapdoors and the shield gate last!',
     parMoves: 15,
     winGoal: 'reach_exit',
     interiors: [
@@ -1740,19 +1744,19 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 55, y: 65, w: 12, h: 3, element: 'lava' },
       { x: 67, y: 64, w: 23, h: 5, element: 'wall' },
       { x: 102, y: 64, w: 4, h: 5, element: 'wall' },
-      { x: 39, y: 60, w: 4, h: 7, element: 'wood' },
+      { x: 39, y: 47, w: 4, h: 20, element: 'wood' },
 
       // ========= FLOOR 2 (y=116): Acid over Stone + Guard 2 =========
       { x: 48, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 64, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 51, y: 76, w: 12, h: 6, element: 'water' },
-      { x: 52, y: 92, w: 10, h: 5, element: 'acid' },
+      { x: 52, y: 90, w: 10, h: 7, element: 'acid' },
 
       { x: 14, y: 116, w: 4, h: 5, element: 'wall' },
       { x: 30, y: 116, w: 18, h: 5, element: 'wall' },
       { x: 47, y: 120, w: 18, h: 3, element: 'wall' },
       { x: 64, y: 116, w: 42, h: 5, element: 'wall' },
-      { x: 50, y: 112, w: 5, h: 8, element: 'stone' },
+      { x: 50, y: 110, w: 5, h: 10, element: 'boulder' },
 
       // ========= FLOOR 1 (y=166): Oil Canal + Sand Spikes + Boss Guard 3 Flood Valve =========
       // Oil + Spark (30..40) spilling right onto deep Water Canal (32..56, floor y=173)
@@ -1803,7 +1807,7 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_sand', x1: 59, y1: 147, x2: 69, y2: 147, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 9 },
       { id: 'p_valve', x1: 79, y1: 137, x2: 85, y2: 137, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
       { id: 'p_drop3', x1: 76, y1: 150, x2: 89, y2: 150, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 10 },
-      { id: 'p_gate', x1: 94, y1: 134, x2: 94, y2: 165, dirX: 0, dirY: 1, pullDist: 34, style: 'steel', hintOrder: 14 },
+      { id: 'p_gate', x1: 34, y1: 52, x2: 34, y2: 63, dirX: 0, dirY: 1, pullDist: 12, style: 'steel', hintOrder: 14 },
     ],
     hero: { x: 20, y: 64 },
     waypoints: [
@@ -1828,7 +1832,7 @@ export const LEVELS: LevelBlueprint[] = [
     gridW: 120,
     gridH: 192,
     canDrown: true,
-    hint: 'Never pull the top-left Lava trap! Floor 3: Oil FIRST -> Spark it, drop Guard 1 into Lava -> cool with Water. Floor 2: Acid dissolves Stone & Guard 2 -> neutralize with Water, drop Sand on spikes. Floor 1: Burn Wood with Lava, drop Boss Guard 3 into Lava, pulse & RE-INSERT the Flood Valve, then open Trapdoors & Gate!',
+    hint: 'Never pull the top-left Lava trap! Floor 3: Oil FIRST -> Spark it, drop Guard 1 into Lava -> cool with Water. Floor 2: Acid dissolves Stone & Guard 2 -> neutralize with Water, drop Sand on spikes. Floor 1: Burn Wood with Lava, drop Boss Guard 3 into Lava, cool with Water, pulse & RE-INSERT the Flood Valve, then open the Trapdoors and the shield gate last!',
     parMoves: 16,
     winGoal: 'reach_exit',
     interiors: [
@@ -1874,7 +1878,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 63, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 80, y: 71, w: 3, h: 32, element: 'wall' },
       { x: 66, y: 73, w: 14, h: 10, element: 'water' },
-      { x: 68, y: 92, w: 10, h: 5, element: 'acid' },
+      { x: 68, y: 90, w: 10, h: 7, element: 'acid' },
 
       { x: 14, y: 116, w: 4, h: 5, element: 'wall' },
       { x: 30, y: 116, w: 8, h: 5, element: 'wall' },
@@ -1884,7 +1888,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 80, y: 116, w: 26, h: 5, element: 'wall' },
 
       { x: 38, y: 117, w: 14, h: 3, element: 'spikes' },
-      { x: 66, y: 112, w: 5, h: 8, element: 'stone' },
+      { x: 66, y: 110, w: 5, h: 10, element: 'boulder' },
 
       // ========= FLOOR 1 (y=168): Wood+Lava (38..51) + Boss Guard 3 Flood Valve (66..83) + Exit Gate =========
       { x: 38, y: 124, w: 3, h: 28, element: 'wall' },
@@ -1903,7 +1907,7 @@ export const LEVELS: LevelBlueprint[] = [
       { x: 50, y: 168, w: 17, h: 8, element: 'wall' },
       { x: 82, y: 168, w: 24, h: 8, element: 'wall' },
 
-      { x: 42, y: 161, w: 5, h: 11, element: 'wood' },
+      { x: 42, y: 152, w: 5, h: 20, element: 'wood' },
       { x: 67, y: 169, w: 15, h: 7, element: 'lava' },
     ],
     pins: [
@@ -1913,18 +1917,18 @@ export const LEVELS: LevelBlueprint[] = [
       { id: 'p_oil', x1: 46, y1: 39, x2: 54, y2: 39, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 1 },
       { id: 'p_w3', x1: 67, y1: 29, x2: 78, y2: 29, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 4 },
       { id: 'p_drop1', x1: 67, y1: 45, x2: 78, y2: 45, dirX: 1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 3 },
-      { id: 'p_td1', x1: 90, y1: 65, x2: 102, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 13 },
+      { id: 'p_td1', x1: 90, y1: 65, x2: 102, y2: 65, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 12 },
       // Floor 2
       { id: 'p_sand', x1: 41, y1: 95, x2: 52, y2: 95, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 7 },
       { id: 'p_w2', x1: 66, y1: 85, x2: 80, y2: 85, dirX: 1, dirY: 0, pullDist: 18, style: 'brass', hintOrder: 6 },
       { id: 'p_acid2', x1: 66, y1: 99, x2: 80, y2: 99, dirX: -1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 5 },
-      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 14 },
+      { id: 'p_td2', x1: 18, y1: 117, x2: 30, y2: 117, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 13 },
       // Floor 1
       { id: 'p_w1', x1: 41, y1: 135, x2: 51, y2: 135, dirX: -1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 9 },
       { id: 'p_burn1', x1: 41, y1: 148, x2: 51, y2: 148, dirX: -1, dirY: 0, pullDist: 16, style: 'steel', hintOrder: 8 },
       { id: 'p_valve', x1: 72, y1: 138, x2: 79, y2: 138, dirX: 1, dirY: 0, pullDist: 16, style: 'brass', hintOrder: 11 },
       { id: 'p_drop3', x1: 69, y1: 150, x2: 83, y2: 150, dirX: 1, dirY: 0, pullDist: 18, style: 'steel', hintOrder: 10 },
-      { id: 'p_gate', x1: 92, y1: 135, x2: 92, y2: 167, dirX: 0, dirY: 1, pullDist: 34, style: 'steel', hintOrder: 15 },
+      { id: 'p_gate', x1: 37, y1: 156, x2: 37, y2: 167, dirX: 0, dirY: 1, pullDist: 12, style: 'steel', hintOrder: 14 },
     ],
     hero: { x: 20, y: 64 },
     waypoints: [

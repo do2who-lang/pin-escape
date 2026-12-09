@@ -18,6 +18,7 @@ export type ElementKind =
   | 'water'
   | 'lava'
   | 'stone'
+  | 'boulder'
   | 'wood'
   | 'fire'
   | 'plant'
@@ -26,7 +27,7 @@ export type ElementKind =
   | 'oil';
 
 export interface RectDef {
-  /** Grid coordinates on 90 x 144 portrait simulation grid */
+  /** Grid coordinates on the level simulation grid (90 x 144 standard, up to 120 x 192) */
   x: number;
   y: number;
   w: number;
@@ -37,7 +38,7 @@ export interface RectDef {
 
 export interface PinDef {
   id: string;
-  /** Pin segment endpoints in grid coordinates (0..90, 0..144) */
+  /** Pin segment endpoints in level grid coordinates (standard 0..90 x 0..144, or larger wing grids) */
   x1: number;
   y1: number;
   x2: number;

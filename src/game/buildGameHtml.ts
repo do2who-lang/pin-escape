@@ -79,12 +79,12 @@ export function buildGameHtml(
     const CW = GW * CELL;
     const CH = GH * CELL;
 
-    const EMPTY = 0, WALL = 1, SAND = 2, GOLD = 3, WATER = 4, LAVA = 5, STONE = 6, WOOD = 7, FIRE = 8, PLANT = 9, SPIKES = 10, STEAM = 11, ACID = 12, OIL = 13;
+    const EMPTY = 0, WALL = 1, SAND = 2, GOLD = 3, WATER = 4, LAVA = 5, STONE = 6, WOOD = 7, FIRE = 8, PLANT = 9, SPIKES = 10, STEAM = 11, ACID = 12, OIL = 13, BOULDER = 14;
     const PIN_BASE = 20;
 
     const EL_MAP = {
       empty: EMPTY, wall: WALL, sand: SAND, gold: GOLD, water: WATER,
-      lava: LAVA, stone: STONE, wood: WOOD, fire: FIRE, plant: PLANT, spikes: SPIKES,
+      lava: LAVA, stone: STONE, boulder: BOULDER, wood: WOOD, fire: FIRE, plant: PLANT, spikes: SPIKES,
       acid: ACID, oil: OIL,
     };
 
@@ -704,7 +704,7 @@ export function buildGameHtml(
             const nx = gx + dx, ny = gy + dy;
             if (!inB(nx, ny)) continue;
             const cur = grid[idx(nx, ny)];
-            if (cur === WALL || cur === SPIKES) continue;
+            if (cur === WALL || cur === SPIKES || cur === BOULDER) continue;
             if (cur >= SAND && cur <= OIL && inB(nx, ny - 2) && grid[idx(nx, ny - 2)] === EMPTY) {
               grid[idx(nx, ny - 2)] = cur;
               tone[idx(nx, ny - 2)] = tone[idx(nx, ny)];
@@ -765,7 +765,7 @@ export function buildGameHtml(
             if (d >= 1 || Math.random() < d) {
               setCell(x, y, el);
               if (el === WOOD) initWood++;
-              else if (el === STONE) initStone++;
+              else if (el === STONE || el === BOULDER) initStone++;
               else if (el === LAVA) initLava++;
             }
           }
@@ -860,7 +860,7 @@ export function buildGameHtml(
       for (let gy = baseY - 4; gy <= baseY + 8; gy++) {
         if (!inB(gx, gy)) continue;
         const c = grid[idx(gx, gy)];
-        if (c === WALL || c === SAND || c === GOLD || c === STONE) return gy;
+        if (c === WALL || c === SAND || c === GOLD || c === STONE || c === BOULDER) return gy;
       }
       return baseY;
     }
@@ -885,7 +885,7 @@ export function buildGameHtml(
           if (!inB(gx, gy)) continue;
           const c = grid[idx(gx, gy)];
           if (c === WALL || c === WOOD || c >= PIN_BASE) return false;
-          if (c === STONE && gy <= baseY - 6) return false; // tall boulder wall blocks hero!
+          if ((c === STONE || c === BOULDER) && gy <= baseY - 6) return false; // tall boulder wall blocks hero!
           if (c === LAVA || c === FIRE || c === ACID) return false;
         }
         // 2. Check floor support & hazards in floor/pit band (skip solid floor check across the trapdoor opening!)
@@ -896,7 +896,7 @@ export function buildGameHtml(
           if (!inB(gx, gy)) continue;
           const c = grid[idx(gx, gy)];
           if (c === LAVA || c === FIRE || c === ACID) return false;
-          if (c === WALL || c === SAND || c === GOLD || c === STONE || (isDropTarget && c >= PIN_BASE)) {
+          if (c === WALL || c === SAND || c === GOLD || c === STONE || c === BOULDER || (isDropTarget && c >= PIN_BASE)) {
             hasSolidFloor = true;
             hasCoveredSpike = true;
           }
@@ -966,7 +966,7 @@ export function buildGameHtml(
         for (let dx = -2; dx <= 2; dx++) {
           if (inB(gx + dx, footY + 1)) {
             const c = grid[idx(gx + dx, footY + 1)];
-            if (c === WALL || c === SAND || c === STONE || c === GOLD || c >= PIN_BASE) {
+            if (c === WALL || c === SAND || c === STONE || c === BOULDER || c === GOLD || c >= PIN_BASE) {
               supported = true; break;
             }
           }
@@ -1017,7 +1017,7 @@ export function buildGameHtml(
           const i = idx(x, y);
           if (updated[i]) continue;
           const el = grid[i];
-          if (el === EMPTY || el === WALL || el === WOOD || el === SPIKES || el === FIRE || el === STEAM || el >= PIN_BASE) continue;
+          if (el === EMPTY || el === WALL || el === WOOD || el === SPIKES || el === FIRE || el === STEAM || el === BOULDER || el >= PIN_BASE) continue;
 
           if (el === STONE && coolWave[i] > 0) {
             // Propagate cooling wave into adjacent connected lava cells so water quenches whole lava pools!
@@ -1089,11 +1089,10 @@ export function buildGameHtml(
                 setCell(nx, ny, EMPTY);
                 didSizzle = true;
                 reacted = true; break;
-              } else if ((nel === STONE || nel === WOOD || nel === SAND || nel === GOLD || nel === PLANT) && Math.random() < 0.34) {
+              } else if (nel === BOULDER || ((nel === STONE || nel === WOOD || nel === SAND || nel === GOLD || nel === PLANT) && Math.random() < 0.34)) {
                 setCell(nx, ny, Math.random() < 0.3 ? STEAM : EMPTY);
-                if (Math.random() < 0.42) setCell(x, y, EMPTY); // acid gradually spends itself dissolving boulders
-                didSizzle = true;
-                reacted = true; break;
+                if (Math.random() < 0.42) setCell(x, y, EMPTY);
+                didSizzle = true; reacted = true; break;
               }
             }
             if (reacted) continue;
@@ -1249,7 +1248,7 @@ export function buildGameHtml(
         let curWood = 0, curStone = 0;
         for (let k = 0; k < GW * GH; k++) {
           if (grid[k] === WOOD) curWood++;
-          else if (grid[k] === STONE) curStone++;
+          else if (grid[k] === STONE || grid[k] === BOULDER) curStone++;
         }
         if (milestoneFlags.initWood > 0 && !milestoneFlags.woodCleared && curWood <= Math.floor(milestoneFlags.initWood * 0.15)) {
           milestoneFlags.woodCleared = true;
@@ -1345,7 +1344,7 @@ export function buildGameHtml(
           triggerFail('Burned by lava!');
           return;
         }
-        if (acidHit) {
+        if (acidHit && status !== 'playing') {
           triggerFail('Dissolved by toxic acid!');
           return;
         }
@@ -2222,7 +2221,7 @@ export function buildGameHtml(
                 solidData[p + 1] = flash ? 250 : (topOpen ? 240 : 222 + (t >> 4));
                 solidData[p + 2] = flash ? 186 : (topOpen ? 124 : 68);
                 solidData[p + 3] = edgeCham ? 222 : 255;
-              } else if (el === STONE) {
+              } else if (el === STONE || el === BOULDER) {
                 hasSolid = true;
                 const cw = coolWave[i];
                 const ember = cw > 0 ? Math.min(1, cw / 24) : 0;
@@ -2413,7 +2412,7 @@ export function buildGameHtml(
                   solidData[p] = r; solidData[p + 1] = g; solidData[p + 2] = b; solidData[p + 3] = cham ? 168 : 255;
                 }
               }
-            } else if (el === STONE) {
+            } else if (el === STONE || el === BOULDER) {
               hasSolid = true;
               const cw = coolWave[i];
               const ember = cw > 0 ? Math.min(1, cw / 24) : 0;
